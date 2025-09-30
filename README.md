@@ -23,9 +23,8 @@ Versioning
 - Backward compatibility: avoid breaking exported APIs; if unavoidable, increment MAJOR.
 
 Release process
-1) Update code and tests
-2) Commit and tag: git tag vX.Y.Z && git push --tags
-3) Go proxy picks up new tag; consumers can `go get` that version
+- Automatic via GitHub Actions release-please on merge to default branch
+- Or manual: git tag vX.Y.Z && git push origin vX.Y.Z
 
 CI/CD (recommended)
 - Lint: golangci-lint run
@@ -77,4 +76,8 @@ Guidelines
 - Keep it infra-only; no service-specific models or business logic
 - Prefer composable small utilities; stable APIs
 - Document new exported functions and provide examples
+
+CI/CD
+- See `.github/workflows/ci.yml` and `release.yml`
+- See `PUBLISHING.md` for automated publishing details
 

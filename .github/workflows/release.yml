@@ -1,0 +1,28 @@
+name: release
+
+on:
+  push:
+    branches: [ master, main ]
+    paths:
+      - '**/*.go'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/**'
+
+permissions:
+  contents: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: google-github-actions/release-please-action@v4
+        with:
+          release-type: go
+          package-name: github.com/dhaval635/sport-shared
+          bump-minor-pre-major: true
+          changelog-types: |
+            [{"type":"feat","section":"Features","hidden":false},
+             {"type":"fix","section":"Bug Fixes","hidden":false},
+             {"type":"chore","section":"Chores","hidden":true}]
+
